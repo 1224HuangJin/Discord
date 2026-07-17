@@ -1,0 +1,41 @@
+/** spoiler START（剧透黑幕样式） **/
+/* 以下内容由AI帮助
+功能为： 那种“文字被抹黑，鼠标悬停才显现”的二次元常见效果
+
+如何使用？
+在文章里这样写：
+"那家伙其实是个 <span class="spoiler">傲娇</span>。"
+*/
+
+/** spoiler START（剧透黑幕样式 - 终极全遮盖版） **/
+/* 外层容器的默认状态（未悬停时） */
+.jutou {
+  background-color: #333;      /* 核心遮罩背景：用暗色块将整段文字区域完全盖住 */
+  color: transparent !important; /* 核心防泄露机制：强制让文字本身变成 100% 完全透明。使用 !important 是为了防止被 VitePress 内部或 Markdown 渲染出来的其他文字颜色样式覆盖 */
+  cursor: pointer;             /* 交互提示：鼠标放上去时变成“小手”形状，暗示用户此处可以悬停解密 */
+  transition: all 0.3s ease;   /* 动画过渡：让背景色、文字颜色在 0.3 秒内平滑渐变，拒绝生硬的闪烁 */
+  border-radius: 3px;          /* 细节修饰：给黑幕增加 3 像素的小圆角，视觉更加精致 */
+  padding: 0 2px;              /* 留白优化：左右内边距留出 2 像素，防止黑块紧贴最边缘的字 */
+}
+
+/* 深度穿透防御：核心功能是强制遮住里面所有的链接、加粗等子元素 */
+/* 因为如果黑幕里写了 [跳转链接](url) 或 **加粗**，浏览器会优先应用链接和加粗的颜色，从而导致文字在黑块中“穿帮”显露 */
+.jutou * {
+  color: transparent !important;   /* 强制让黑幕内部包裹的所有子元素（如 <a>, <strong>, <code> 等）的文字全部变透明 */
+  text-decoration: none !important; /* 强制隐藏内部可能存在的链接下划线，防止下划线暴露字数和位置 */
+  transition: all 0.3s ease;       /* 让内部所有子元素在恢复颜色时，也同步享受 0.3 秒的平滑过渡动画 */
+}
+
+/* 外层容器鼠标悬停状态（解除遮盖） */
+.jutou:hover {
+  background-color: transparent;   /* 显现原理：将黑幕背景变为完全透明，露出网页原本的底色 */
+  color: var(--vp-c-text-1) !important; /* 颜色恢复：强制将普通文字恢复为 VitePress 系统的标准主文字颜色（自动适配白天/黑夜模式） */
+}
+
+/* 内部子元素鼠标悬停状态（深度恢复） */
+.jutou:hover * {
+  color: inherit !important;       /* 颜色继承：让内部的链接、加粗等子元素重新继承/恢复它们本该拥有的颜色（例如链接恢复成蓝色） */
+  text-decoration: underline;      /* 下划线回归：如果内部有链接，鼠标悬停时重新为其加上下划线，恢复正常的网页交互视觉 */
+}
+/** spoiler END **/
+/** spoiler END（剧透黑幕样式） **/
