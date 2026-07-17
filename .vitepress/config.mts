@@ -14,7 +14,7 @@ export default defineConfig({
   // 项目部署的基准路径（子路径）。
   // 如果你的网站部署在 GitHub Pages 的非根目录下（例如：https://<username>.github.io/Vitepress-Template/）
   // 请务必取消下面这一行的注释，并保持与你的 GitHub 仓库名称严格一致，否则打包部署后所有的样式、图片和链接都会失效。
-  // base: '/Vitepress-Template/',  
+  base: '/Discord/',  
   
   // 路由美化：开启后，页面 URL 路径中会隐藏掉结尾的 `.html` 后缀（例如 `/guide.html` 访问时会自动变为 `/guide`）
   cleanUrls: true,
